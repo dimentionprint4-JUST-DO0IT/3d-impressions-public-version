@@ -2,15 +2,25 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import FaqSection from "@/components/FaqSection";
 import Storefront from "@/components/Storefront";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { products } from "@/data/products";
 import { instagramHandle, instagramUrl } from "@/lib/instagram";
+import { buildWhatsAppUrl, hasWhatsAppConfigured } from "@/lib/whatsapp";
 
 export default function Home() {
-  // Se evalúa al compilar: tras añadir fotos en public/images/, vuelve a desplegar.
-  const available = products
-    .filter((p) => p.category !== "business")
-    .map((p) => p.image)
-    .filter((src) => existsSync(path.join(process.cwd(), "public", src)));
+  // Se evalúa al compilar: tras añadir fotos .webp en public/images/, vuelve a desplegar.
+  const available = Array.from(
+    new Set(
+      products
+        .filter((p) => p.category !== "business")
+        .map((p) => p.image)
+        .filter((src) => existsSync(path.join(process.cwd(), "public", src))),
+    ),
+  );
+
+  const heroWhatsAppMsg =
+    "Hola, 3D IMPRESSION. Me interesa un llavero NFC o pieza 3D personalizada.";
+  const footerWhatsAppHref = buildWhatsAppUrl(heroWhatsAppMsg);
 
   return (
     <>
@@ -48,7 +58,7 @@ export default function Home() {
                 <em>En un solo toque.</em>
               </h1>
               <p className="hero-copy">
-                Llaveros NFC multicolor y arte 3D impresos con Bambu Lab P1S Combo (AMS).
+                Llaveros NFC multicolor y arte 3D impresos con Bambu Lab P1S (AMS).
                 Objetos creados para representar quién eres y conectar tu mundo digital con el físico.
               </p>
               <div className="hero-actions">
@@ -61,14 +71,18 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Hablar por Instagram
+                  Instagram DM
                 </a>
+                <WhatsAppButton message={heroWhatsAppMsg} label="WhatsApp" />
               </div>
               <div className="microproof">
                 <span>Personalización a medida</span>
                 <span>Multicolor AMS</span>
                 <span>NFC programado</span>
               </div>
+              <p className="delivery-note">
+                <strong>Producción en Bambu Lab P1S (AMS)</strong> · Entrega local en Odessa, TX y envíos disponibles.
+              </p>
             </div>
 
             <div className="hero-stage" aria-label="Representación conceptual de un llavero NFC">
@@ -131,13 +145,22 @@ export default function Home() {
             <div className="footer-tag">
               3D <span>IMPRESSION</span>
             </div>
-            <div className="footer-note">No es uno más. Es el tuyo.</div>
+            <div className="footer-note">
+              No es uno más. Es el tuyo. · Entrega local en Odessa, TX y envíos disponibles.
+            </div>
           </div>
           <div className="footer-right">
-            <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
-              {instagramHandle} ↗
-            </a>
-            <div className="footer-note">Diseño físico. Conexión digital.</div>
+            <div className="footer-links">
+              <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
+                {instagramHandle} ↗
+              </a>
+              {hasWhatsAppConfigured && footerWhatsAppHref && (
+                <a href={footerWhatsAppHref} target="_blank" rel="noopener noreferrer">
+                  WhatsApp ↗
+                </a>
+              )}
+            </div>
+            <div className="footer-note">Bambu Lab P1S (AMS) · Diseño físico, conexión digital.</div>
           </div>
         </div>
       </footer>

@@ -11,6 +11,7 @@ import {
   validateOrder,
   type OrderValidationErrors,
 } from "@/lib/instagram";
+import WhatsAppButton from "./WhatsAppButton";
 
 export default function OrderDrawer({ product, onClose }: { product: Product; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -96,7 +97,10 @@ export default function OrderDrawer({ product, onClose }: { product: Product; on
             <h2 id="order-title" className="mt-1 truncate text-2xl font-bold tracking-tight">
               {product.name}
             </h2>
-            <p className="price mt-0.5 text-sm">{formatPrice(product)} USD</p>
+            <p className="price mt-0.5 text-sm">
+              {formatPrice(product)}
+              <small className="price-currency">USD</small>
+            </p>
           </div>
           <button
             type="button"
@@ -250,9 +254,16 @@ export default function OrderDrawer({ product, onClose }: { product: Product; on
             </label>
 
             <div className="flex items-baseline justify-between gap-3 border-t border-ivory/12 pt-4">
-              <span className="text-sm text-silver">Subtotal estimado (USD)</span>
+              <span className="text-sm text-silver">Subtotal estimado</span>
               <strong className="price text-2xl">
-                {validQty ? formatPrice(product, parsedQuantity) : "—"}
+                {validQty ? (
+                  <>
+                    {formatPrice(product, parsedQuantity)}
+                    <small className="price-currency">USD</small>
+                  </>
+                ) : (
+                  "—"
+                )}
               </strong>
             </div>
 
@@ -270,7 +281,7 @@ export default function OrderDrawer({ product, onClose }: { product: Product; on
             </div>
 
             <p className="text-xs text-silver">
-              El pedido se confirma por mensaje directo. El precio final y el plazo se validan antes de fabricar.
+              Producción en Bambu Lab P1S (AMS). Entrega local en Odessa, TX y envíos disponibles. El precio final y plazo se confirman antes de fabricar.
             </p>
           </form>
         ) : (
@@ -308,6 +319,12 @@ export default function OrderDrawer({ product, onClose }: { product: Product; on
               >
                 Abrir Instagram ↗
               </a>
+              <WhatsAppButton
+                message={message}
+                label="Enviar por WhatsApp"
+                className="btn btn-secondary"
+                fullWidth
+              />
               <button type="button" onClick={() => void copy(true)} className="btn btn-secondary w-full">
                 Copiar otra vez
               </button>

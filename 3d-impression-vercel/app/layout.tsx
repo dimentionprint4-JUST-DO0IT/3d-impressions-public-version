@@ -9,7 +9,7 @@ const siteUrl =
 
 const title = "3D IMPRESSION | Llaveros NFC multicolor y arte 3D";
 const description =
-  "Tu identidad. En un solo toque. Llaveros NFC multicolor y arte 3D impresos con Bambu Lab P1S Combo (AMS).";
+  "Tu identidad. En un solo toque. Llaveros NFC multicolor y arte 3D impresos en Bambu Lab P1S (AMS). Entrega local en Odessa, TX y envíos disponibles.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#0D0E11" };
+export const viewport: Viewport = { themeColor: "#0A0A0A" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
